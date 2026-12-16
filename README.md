@@ -1,22 +1,32 @@
-# larp-more-better v0.6.0
+# larp-more-better v0.6.1
 
 General-purpose Windows x64 compatibility and translation runtime for Xbox Series (GDK) titles.
 
-[Download for Windows x64](https://git.gtahub.st/larp-more-better/larp-more-better/releases/tag/v0.6.0) | [Release notes](https://git.gtahub.st/larp-more-better/larp-more-better/releases/tag/v0.6.0) | [GPL-3.0 corresponding source](https://git.gtahub.st/larp-more-better/larp-more-better/releases/download/v0.6.0/larp-more-better-v0.6.0-source-58cf4da.zip)
+[Download for Windows x64](https://git.gtahub.st/larp-more-better/larp-more-better/releases/download/v0.6.1/larp-more-better-v0.6.1-universal.zip) | [Release notes](https://git.gtahub.st/larp-more-better/larp-more-better/releases/tag/v0.6.1) | [GPL-3.0 corresponding source](https://git.gtahub.st/larp-more-better/larp-more-better/releases/download/v0.6.1/larp-more-better-v0.6.1-source-1ba3715.zip)
 
 > **No proprietary title files or copyrighted game assets are included.** You must supply your own legally owned Xbox Series (GDK) title directory.
 
+## Upgrading from v0.6.0
+
+**v0.6.1 keeps the v0.6.0 shader cache.** It uses the same `cache-v06`, so upgrading from v0.6.0 needs no full shader cache rebuild. Extract v0.6.1 into a fresh folder and copy your `data\` saves, `game-dir.txt`, `options.ini`, `bindings.ini` and `env.ini` from the v0.6.0 install. This package bundles the v0.5.3 shader pack in `bin\shader-replace\` (291 files) and turns it on with `shader_replace = on` in `options.ini`. If your old `options.ini` has no `shader_replace` line, add `shader_replace = on`. Set it to `off` to use native translation only.
+
 ## Upgrading from v0.5.x
 
-**v0.6.0 uses a new shader cache.** Extract it into a fresh folder and copy your `data\` saves, `game-dir.txt`, `options.ini`, `bindings.ini` and `env.ini` from the old install. Skip `cache-w5-experimental\`. Its shader files are incompatible.
+**v0.6.x uses a new shader cache.** Extract it into a fresh folder and copy your `data\` saves, `game-dir.txt`, `options.ini`, `bindings.ini` and `env.ini` from the old install. Skip `cache-w5-experimental\`. Its shader files are incompatible. If you copy `options.ini` from an older install, keep or add the line `shader_replace = on`. The first launch builds `cache-v06` in `%LOCALAPPDATA%\larp-epoch3-frontier\cache-v06\` or in the install folder under `<install>\cache-v06\`. The parallel precompiler saves shader data to four packfiles named `shaders.data`, `shaders.index`, `blobs.data` and `blobs.index`. After checking your saves and settings, you can use **Help & Tools** in Desktop Launcher to remove the old shader cache.
 
-This package bundles the v0.5.3 shader pack in `bin\shader-replace\` (291 files) and turns it on by default with `shader_replace = on` in `options.ini`. Desktop Launcher and `launcher.cmd` both load it. If you copy `options.ini` from an older install, keep or add the line `shader_replace = on`. Set it to `off` to use native translation only. The first launch builds `cache-v06` in `%LOCALAPPDATA%\larp-epoch3-frontier\cache-v06\` or in the install folder under `<install>\cache-v06\`. The parallel precompiler saves shader data to four packfiles named `shaders.data`, `shaders.index`, `blobs.data` and `blobs.index`. After checking your saves and settings, you can use **Help & Tools** in Desktop Launcher to remove the old shader cache.
+## What's new in v0.6.1
+
+- **F10 Quick Side Panel and HUD.** The F10 panel and the in-game HUD draw again when frames go through a dedicated present queue and on 10-bit (HDR10) displays. Menu navigation wraps from the last row to the first and back.
+- **Performance HUD.** The HUD now defaults to **Compact** in the top-left corner. It shows the presented FPS including generated frames, the frame generator actually running (DLSS, XeSS, Skodar or FSR), 1% LOW and CPU frame time in ms. Press **F9** to cycle the HUD and **Shift+F9** for the classic detailed counter.
+- **Tree tessellation off by default.** `tree_tessellation_enabled = default` now means off, so trees stay untessellated unless you set it to `on`. The PS5 Pro and High End PC presets and the Desktop Launcher's built-in presets set `tree_tessellation_enabled = off`. Tessellated trees could flicker and add heavy GPU load. Turn it back on in F10 if you want it. The change applies after a restart.
+- **Tiled shadows switch.** `LARP_TILED_SHADOWS=stripped` in `env.ini` now strips the tiled shadow programs as intended.
+- **Bundled shader pack.** The v0.5.3 shader pack in `bin\shader-replace\` (291 files) is included and on by default with `shader_replace = on`. The shader cache stays `cache-v06`, so v0.6.0 users keep their compiled shaders.
 
 ## First install
 
 Extract into a new folder and open `larp-launcher.exe`. Select your legally owned Xbox Series (GDK) title directory (containing `MicrosoftGame.config` or the title executable). Choose **PS5 Pro** (or another hardware profile) and click **Play**. PS5 Pro starts at your monitor's native resolution with uncapped FPS and DLSS Ray Reconstruction on Balanced. Press **F10** for the live-only Quick Side Panel or **Shift+F10** for the Classic Menu. Press **Ctrl+F12** in-game to save a privacy-scrubbed local bug repro bundle. **Performance > Memory mode** offers **Auto** and **Low RAM**. You can also configure and launch with `launcher.cmd`.
 
-## What's new
+## What's new in v0.6.0
 
 - **Native shader translation and memory.** Every shader can translate natively. This package also loads the bundled shader pack by default. Four precompile workers can each run four compiler threads. Shaders use a compact cache pack and lower memory overhead, saving roughly 1.2 GB of VRAM in testing. 8 GB and 10 GB GPUs move from a 2,880 MiB streaming cap up to 4,000 MiB (keeping Series S at its full 3,977 MiB native pool) with the WDDM spill guard active across 7 to 17 GiB cards to prevent late textures and shadow dropouts. Low-memory tuning adjusts automatically on supported systems.
 - **Mirrors and portal reflections.** Fixed black planar and interior mirrors by restoring shader constant bindings across split lighting passes and guarding missing reflection inputs (#22). Experimental ray tracing stays strictly opt-in and off by default even in recommended top-end PC settings so interior mirrors do not over-brighten.
