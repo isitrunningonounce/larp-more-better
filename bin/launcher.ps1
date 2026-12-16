@@ -2884,7 +2884,7 @@ $leaveOut.DropDownStyle = 'DropDown'
 # A value it can't take (a translated launcher before 11 Dec saved "None" in its language): back to None.
 if ((Get-Choice 'leave_out') -notmatch '^(none|[0-9a-f]{16}(,[0-9a-f]{16})*)$') { Reset-EditableChoice $leaveOut 'none' }
 Add-Choice 'byte_views' 'Byte views' @(@('Default', 'default'), @('Off', 'off')) 'default' 'Off only to test: buffers read as bytes through typed views.' | Out-Null
-Add-Choice 'shader_replace' 'Shader overrides' $onOff 'off' 'Optional external DXIL overrides in bin\shader-replace (off by default in v0.6.0; all shaders are translated natively). Set on only if intentionally loading custom overrides.' | Out-Null
+Add-Choice 'shader_replace' 'Shader overrides' @(@('Auto', 'auto'), @('On', 'on'), @('Off', 'off')) 'auto' 'Hand-fixed shaders in bin\shader-replace. Auto uses them when that folder holds .dxil files; Off translates every shader natively.' | Out-Null
 $script:deadY = $script:y
 Start-Group
 Add-Choice 'mesh_counts' 'Mesh counts' @(@('Default', 'default'), @('Exact', 'exact')) 'default' '' | Out-Null

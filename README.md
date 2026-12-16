@@ -1,18 +1,25 @@
-# larp-more-better v0.6.1
+# larp-more-better v0.6.2
 
 General-purpose Windows x64 compatibility and translation runtime for Xbox Series (GDK) titles.
 
-[Download for Windows x64](https://git.gtahub.st/larp-more-better/larp-more-better/releases/download/v0.6.1/larp-more-better-v0.6.1-universal.zip) | [Release notes](https://git.gtahub.st/larp-more-better/larp-more-better/releases/tag/v0.6.1) | [GPL-3.0 corresponding source](https://git.gtahub.st/larp-more-better/larp-more-better/releases/download/v0.6.1/larp-more-better-v0.6.1-source-1ba3715.zip)
+[Download for Windows x64](https://git.gtahub.st/larp-more-better/larp-more-better/releases/download/v0.6.2/larp-more-better-v0.6.2-universal.zip) | [Release notes](https://git.gtahub.st/larp-more-better/larp-more-better/releases/tag/v0.6.2) | [GPL-3.0 corresponding source](https://git.gtahub.st/larp-more-better/larp-more-better/releases/download/v0.6.2/larp-more-better-v0.6.2-source-a712fff.zip)
 
 > **No proprietary title files or copyrighted game assets are included.** You must supply your own legally owned Xbox Series (GDK) title directory.
 
-## Upgrading from v0.6.0
+## Upgrading from v0.6.0 or v0.6.1
 
-**v0.6.1 keeps the v0.6.0 shader cache.** It uses the same `cache-v06`, so upgrading from v0.6.0 needs no full shader cache rebuild. Extract v0.6.1 into a fresh folder and copy your `data\` saves, `game-dir.txt`, `options.ini`, `bindings.ini` and `env.ini` from the v0.6.0 install. This package bundles the v0.5.3 shader pack in `bin\shader-replace\` (291 files) and turns it on with `shader_replace = on` in `options.ini`. If your old `options.ini` has no `shader_replace` line, add `shader_replace = on`. Set it to `off` to use native translation only.
+**v0.6.2 rebuilds the shader cache once.** It keeps the `cache-v06` folder, but the native shader compiler changed, so the first launch recompiles shaders into it. That takes about a minute. Extract v0.6.2 into a fresh folder and copy your `data\` saves, `game-dir.txt`, `options.ini`, `bindings.ini` and `env.ini` from the old install. This package bundles the v0.5.3 shader pack in `bin\shader-replace\` (291 files) and turns it on with `shader_replace = on` in `options.ini`. An old `options.ini` without a `shader_replace` line now keeps the pack too, because the setting defaults to `auto`. If your old `options.ini` says `shader_replace = off`, change it to `on` or `auto` to use the pack. Set it to `off` to use native translation only.
 
 ## Upgrading from v0.5.x
 
-**v0.6.x uses a new shader cache.** Extract it into a fresh folder and copy your `data\` saves, `game-dir.txt`, `options.ini`, `bindings.ini` and `env.ini` from the old install. Skip `cache-w5-experimental\`. Its shader files are incompatible. If you copy `options.ini` from an older install, keep or add the line `shader_replace = on`. The first launch builds `cache-v06` in `%LOCALAPPDATA%\larp-epoch3-frontier\cache-v06\` or in the install folder under `<install>\cache-v06\`. The parallel precompiler saves shader data to four packfiles named `shaders.data`, `shaders.index`, `blobs.data` and `blobs.index`. After checking your saves and settings, you can use **Help & Tools** in Desktop Launcher to remove the old shader cache.
+**v0.6.x uses a new shader cache.** Extract it into a fresh folder and copy your `data\` saves, `game-dir.txt`, `options.ini`, `bindings.ini` and `env.ini` from the old install. Skip `cache-w5-experimental\`. Its shader files are incompatible. If you copy `options.ini` from an older install and it says `shader_replace = off`, change it to `on` or `auto` to use the bundled pack. The first launch builds `cache-v06` in `%LOCALAPPDATA%\larp-epoch3-frontier\cache-v06\` or in the install folder under `<install>\cache-v06\`. The parallel precompiler saves shader data to four packfiles named `shaders.data`, `shaders.index`, `blobs.data` and `blobs.index`. After checking your saves and settings, you can use **Help & Tools** in Desktop Launcher to remove the old shader cache.
+
+## What's new in v0.6.2
+
+- **Controller menu chord off by default.** Start and Select now reach the game at once, with no wait. To open the menu from a controller again, turn on **Controller Menu Chord** in F10 > **Controls**. Start+Select then opens it, with a short wait on each press. F10 always opens it.
+- **Native shader compiler fixes.** The four tiled shadow classifier programs now add up only live lanes and read packed tile flags as 32-bit values. Compute groups that run as a single wave on NVIDIA now wait at the merge point after shared-memory writes, so later reads see those writes. Where the bundled pack has its own hand-fixed version of a program, that version is still used while the pack is on. The first launch rebuilds `cache-v06` once, which takes about a minute.
+- **Shader pack stays on after an upgrade.** `shader_replace` now defaults to `auto` in both Desktop Launcher and `launcher.cmd`. With no `shader_replace` line in `options.ini`, the bundled pack in `bin\shader-replace\` loads whenever that folder holds `.dxil` files. `on` and `off` work as before, and an explicit `LARP_SHADER_REPLACE` in `env.ini` still wins.
+- **Tiled shadows switch.** `LARP_TILED_SHADOWS=stripped` in `env.ini` strips the 12 tiled shadow programs. The bundled pack replaces one of them, and the pack's version still wins while the pack is on. Without the switch, hosts other than native Windows NVIDIA (for example NVIDIA under Wine or Proton) take the same tiled shadow path as v0.6.0 again. v0.6.1 had moved them to the stripped forms.
 
 ## What's new in v0.6.1
 

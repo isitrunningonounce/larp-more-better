@@ -17,5 +17,5 @@ game-dir.txt
 Thumbs.db
 desktop.ini
 
-# Optional overlay layout state
+# Dear ImGui layout state
 imgui.ini

@@ -281,7 +281,7 @@ $spec = [ordered]@{
     audio_gain      = @('default', '^(default|[0-4](\.[0-9]+)?)$', 'default or a number from 0 to 4 (as 0.5)')
     audio_reverb    = @('on', '^(on|off)$', 'on or off')
     byte_views      = @('default', '^(default|off)$', 'default or off')
-    shader_replace  = @('off', '^(on|off)$', 'on or off')
+    shader_replace  = @('auto', '^(auto|on|off)$', 'auto, on or off')
     pipeline_wait   = @('full', '^(full|[1-9][0-9]?)$', 'full or a number of milliseconds (as 8)')
     cpu_cores       = @('fast', '^(fast|free|title)$', 'fast, free or title')
     compile_threads = @('default', '^(default|low|medium|high|max|[1-9][0-9]?|1[0-9][0-9]|2[0-4][0-9]|25[0-6])$', 'default, max or a number from 1 to 256')
@@ -1230,16 +1230,15 @@ if ($opt['compile_threads'] -ne 'default') { $env:LARP_PRELOAD_THREADS = $opt['c
 if ($opt['leave_out'] -ne 'none') { $env:LARP_LEAVE_OUT = $opt['leave_out'] }
 if ($opt['shader_loop_limit'] -ne 'default') { $env:LARP_SHADER_LOOP_LIMIT = $opt['shader_loop_limit'] }
 if ($opt['tiled_shadows'] -ne 'default') { $env:LARP_TILED_SHADOWS = $opt['tiled_shadows'] }
-# Legacy shader override policy (v0.6.0 translates all shaders natively; no bin\shader-replace required).
-# Preserve explicit LARP_SHADER_REPLACE (from shell or env.ini). Otherwise default to off so stale
-# pre-v0.6.0 bin\shader-replace folders on disk are never silently auto-loaded unless opted in.
 if (-not $env:LARP_SHADER_REPLACE) {
+    $srBin = Join-Path $bin 'shader-replace'
     if ($opt['shadow_forms'] -eq 'alt') {
         $altSet = Join-Path $PSScriptRoot 'shader-replace-alt'
         if (Test-Path -LiteralPath $altSet) { $env:LARP_SHADER_REPLACE = $altSet } else { Write-Warning "shadow_forms = alt: no $altSet; translated shaders are used"; $env:LARP_SHADER_REPLACE = 'off' }
-    } elseif ($opt['shader_replace'] -eq 'on') {
-        $srBin = Join-Path $bin 'shader-replace'
-        if (Test-Path -LiteralPath $srBin) { $env:LARP_SHADER_REPLACE = $srBin } else { $env:LARP_SHADER_REPLACE = 'off' }
+    } elseif ($opt['shader_replace'] -eq 'on' -and (Test-Path -LiteralPath $srBin)) {
+        $env:LARP_SHADER_REPLACE = $srBin
+    } elseif ($opt['shader_replace'] -eq 'auto' -and (Get-ChildItem -LiteralPath $srBin -Filter '*.dxil' -File -ErrorAction SilentlyContinue | Select-Object -First 1)) {
+        $env:LARP_SHADER_REPLACE = $srBin
     } else {
         $env:LARP_SHADER_REPLACE = 'off'
     }

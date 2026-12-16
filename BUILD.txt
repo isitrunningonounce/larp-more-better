@@ -1,10 +1,10 @@
-larp-more-better v0.6.0 for Windows x64
-version=v0.6.0
-engine_commit=58cf4da134ab14b5969b84c5b3f21b62db96446b
+larp-more-better v0.6.2 for Windows x64
+version=v0.6.2
+engine_commit=a712fff998f9029250bffb238fffd5b35e00d79d
 cache_dir=cache-v06
 cpu_variants=x86-64-v3,znver5
-shader_replace_files=0 (zero-hlsl)
-bin/larp-znver5.exe.sha256=ba185b74636d9fbd1a6735b67de8abd33ec52cbff3ab99a76d4f6d81ad9129ea
-bin/larp.exe.sha256=8a9beedd39b441da72d789e37f89834f9757cea7fb1a3039fe79d1f34ce034ba
+shader_replace_files=291 (v0.5.3 pack, shader_replace = on by default)
+bin/larp-znver5.exe.sha256=ff06a07e00f823696949f0aa31879b369d6f8a4bb40c52ea7e7a5ebd2bf20b54
+bin/larp.exe.sha256=3555b3e713ba9468c9458fd85d23ab267e42da1c9719568198d68ad8cf5cae8b
 bin/shader_tune_table.json.sha256=240a83a1675a983f9e458c26fd91ab7d67d2404b33cc01941626553577478e53
-larp-launcher.exe.sha256=7951956da395e6038501b9f4a38095064f03297fac356ecd3aea815b25a84928
+larp-launcher.exe.sha256=57bd6fe47285ac4de4b5f74ed06b8dba35b70020a0c071f2b04e0dff1c32ec68

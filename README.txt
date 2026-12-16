@@ -1,19 +1,90 @@
-larp-more-better v0.6.0
-Source commit 58cf4da
+larp-more-better v0.6.2
+Source commit a712fff
 Windows x64 runtime for Xbox Series (GDK) titles
 ================================================
 
 Use your own legally obtained title directory containing MicrosoftGame.config,
 the title executable and its data archives.
 
+Download
+--------
+
+Download larp-more-better-v0.6.2-universal.zip and extract it into a new
+folder:
+https://git.gtahub.st/larp-more-better/larp-more-better/releases/download/v0.6.2/larp-more-better-v0.6.2-universal.zip
+
+Release page:
+https://git.gtahub.st/larp-more-better/larp-more-better/releases/tag/v0.6.2
+
+Upgrading from v0.6.0 or v0.6.1
+-------------------------------
+
+v0.6.2 keeps the cache-v06 folder, but the native shader compiler changed,
+so the first launch recompiles shaders into it once. That takes about a
+minute. Extract v0.6.2 into a fresh folder and copy data\, game-dir.txt,
+options.ini, bindings.ini and env.ini from the old install. This package
+bundles the v0.5.3 shader pack in bin\shader-replace\ (291 files) and turns
+it on with shader_replace = on in options.ini. An old options.ini without a
+shader_replace line now keeps the pack too, because the setting defaults to
+auto. If your old options.ini says shader_replace = off, change it to on or
+auto to use the pack. Set it to off to use native translation only.
+
 Upgrading from v0.5.x
 ---------------------
-Extract v0.6.0 into a fresh folder. Copy data\, game-dir.txt, options.ini,
+
+Extract v0.6.2 into a fresh folder. Copy data\, game-dir.txt, options.ini,
 bindings.ini and env.ini from the old install. Leave cache-w5-experimental\
-behind. No bin\shader-replace\ pack or .dxil files are shipped because every
-shader translates natively at runtime. The first launch fills cache-v06\ using
-four packfiles: shaders.data, shaders.index, blobs.data and blobs.index. Later
-starts reuse them.
+behind. If you copy options.ini from an older install and it says
+shader_replace = off, change it to on or auto to use the bundled pack.
+The first launch fills cache-v06\ using four packfiles: shaders.data,
+shaders.index, blobs.data and blobs.index. Later starts reuse them.
+
+What's new in v0.6.2
+--------------------
+
+- The controller menu chord is off by default. Start and Select now reach
+  the game at once, with no wait. To open the menu from a controller again,
+  turn on Controller Menu Chord in F10 > Controls. Start+Select then opens
+  it, with a short wait on each press. F10 always opens it.
+- Native shader compiler fixes. The four tiled shadow classifier programs
+  now add up only live lanes and read packed tile flags as 32-bit values.
+  Compute groups that run as a single wave on NVIDIA now wait at the merge
+  point after shared-memory writes, so later reads see those writes. Where
+  the bundled pack has its own hand-fixed version of a program, that version
+  is still used while the pack is on. The first launch rebuilds cache-v06
+  once, which takes about a minute.
+- The shader pack stays on after an upgrade. shader_replace now defaults to
+  auto in both Desktop Launcher and launcher.cmd. With no shader_replace line
+  in options.ini, the bundled pack in bin\shader-replace\ loads whenever that
+  folder holds .dxil files. on and off work as before, and an explicit
+  LARP_SHADER_REPLACE in env.ini still wins.
+- LARP_TILED_SHADOWS=stripped in env.ini strips the 12 tiled shadow programs.
+  The bundled pack replaces one of them, and the pack's version still wins
+  while the pack is on. Without the switch, hosts other than native Windows
+  NVIDIA (for example NVIDIA under Wine or Proton) take the same tiled shadow
+  path as v0.6.0 again. v0.6.1 had moved them to the stripped forms.
+
+What's new in v0.6.1
+--------------------
+
+- F10 Quick Side Panel and HUD draw again when frames go through a dedicated
+  present queue and on 10-bit (HDR10) displays. Menu navigation wraps from the
+  last row to the first and back.
+- The performance HUD defaults to Compact in the top-left corner. It shows the
+  presented FPS including generated frames, the frame generator actually
+  running (DLSS, XeSS, Skodar or FSR), 1% LOW and CPU frame time in ms. F9
+  cycles the HUD. Shift+F9 shows the classic detailed counter.
+- Tree tessellation is off by default. tree_tessellation_enabled = default
+  now means off, so trees stay untessellated unless you set it to on. The
+  PS5 Pro and High End PC presets and the Desktop Launcher's built-in presets
+  set tree_tessellation_enabled = off. Tessellated trees could flicker and add
+  heavy GPU load. Turn it back on in F10 if you want it. The change applies
+  after a restart.
+- LARP_TILED_SHADOWS=stripped in env.ini now strips the tiled shadow programs
+  as intended.
+- The v0.5.3 shader pack in bin\shader-replace\ (291 files) is included
+  and on by default (shader_replace = on). The shader cache stays cache-v06,
+  so v0.6.0 users keep their compiled shaders.
 
 Up-to-Date NVIDIA Drivers Required
 ----------------------------------
@@ -106,4 +177,4 @@ BUILD.txt identifies the build. SHA256SUMS.txt lists the packaged file hashes.
 See LICENSE and THIRD-PARTY.txt for licensing and credits.
 
 Corresponding source
-https://github.com/larp-more-better/larp-more-better/releases/download/v0.6.0/larp-more-better-v0.6.0-source-58cf4da.zip
+https://git.gtahub.st/larp-more-better/larp-more-better/releases/download/v0.6.2/larp-more-better-v0.6.2-source-a712fff.zip

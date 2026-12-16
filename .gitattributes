@@ -13,7 +13,6 @@
 *.luau -text
 *.py -text
 *.sh -text
-*.code-snippets -text
 *.exe binary
 *.dll binary
 *.asi binary
